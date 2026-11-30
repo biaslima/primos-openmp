@@ -5,7 +5,23 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#ifdef _WIN32
+#include <windows.h>
+/* Relogio de alta resolucao no Windows */
+static double agora(void) {
+    LARGE_INTEGER f, c;
+    QueryPerformanceFrequency(&f);
+    QueryPerformanceCounter(&c);
+    return (double)c.QuadPart / (double)f.QuadPart;
+}
+#else
 #include <time.h>
+static double agora(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec + t.tv_nsec / 1e9;
+}
+#endif
 
 /* Testa se n e primo por divisao por tentativa.
  * - n < 2 nao e primo; 2 e 3 sao primos.
@@ -24,15 +40,14 @@ static int is_prime(long n) {
 
 int main(int argc, char **argv) {
     long N = (argc > 1) ? atol(argv[1]) : 20000000L;
-    struct timespec t0, t1;
 
-    clock_gettime(CLOCK_MONOTONIC, &t0);
+    double t0 = agora();
     long count = 0;
     for (long n = 2; n <= N; n++)
         if (is_prime(n)) count++;
-    clock_gettime(CLOCK_MONOTONIC, &t1);
+    double t1 = agora();
 
-    double tempo = (t1.tv_sec - t0.tv_sec) + (t1.tv_nsec - t0.tv_nsec) / 1e9;
+    double tempo = t1 - t0;
     printf("SEQ N=%ld primos=%ld tempo=%.4f s\n", N, count, tempo);
     return 0;
 }
