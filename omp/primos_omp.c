@@ -30,16 +30,23 @@ static int is_prime(long n) {
 /* ---------- PESSOA 2 ---------- */
 static long modo_static(long N) {
     long count = 0;
-    /* TODO (P2): #pragma omp parallel for reduction(+:count) schedule(static)
-     * seguido do laco de 2 ate N. */
-    (void)N;
+    /* Cada thread recebe um bloco contiguo de tamanho ~N/threads, definido
+     * antes do laco. reduction cria uma copia privada de count por thread
+     * e soma as copias no final, evitando condicao de corrida. */
+    #pragma omp parallel for reduction(+:count) schedule(static)
+    for (long n = 2; n <= N; n++)
+        if (is_prime(n)) count++;
     return count;
 }
 
 static long modo_dynamic(long N) {
     long count = 0;
-    /* TODO (P2): mesmo laco, com schedule(dynamic, CHUNK). */
-    (void)N;
+    /* Blocos de CHUNK iteracoes distribuidos sob demanda: a thread que
+     * termina pega o proximo bloco livre. Compensa o desbalanceamento,
+     * ja que numeros maiores custam mais para testar. */
+    #pragma omp parallel for reduction(+:count) schedule(dynamic, CHUNK)
+    for (long n = 2; n <= N; n++)
+        if (is_prime(n)) count++;
     return count;
 }
 
