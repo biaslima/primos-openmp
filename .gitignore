@@ -1,0 +1,8 @@
+# binarios e temporarios
+primos_seq
+primos_omp
+*.o
+*.out
+*.exe
+resultados_*.txt.tmp
+.vscode/
