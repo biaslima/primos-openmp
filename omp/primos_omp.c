@@ -12,10 +12,19 @@
 
 #define CHUNK 1000L
 
-/* COLAR AQUI a is_prime entregue pela Pessoa 1 (identica a da versao seq). */
+/* Testa se n e primo por divisao por tentativa.
+ * - n < 2 nao e primo; 2 e 3 sao primos.
+ * - multiplos de 2 e de 3 sao descartados de imediato.
+ * - todo primo > 3 tem a forma 6k-1 ou 6k+1, entao basta testar os
+ *   divisores i = 5, 11, 17, ... (6k-1) e i+2 = 7, 13, 19, ... (6k+1).
+ * - o laco para quando i*i > n (nao ha divisor maior que raiz de n). */
 static int is_prime(long n) {
-    (void)n;
-    return 0; /* TODO: substituir pela funcao da P1 */
+    if (n < 2) return 0;
+    if (n < 4) return 1;                 /* 2 e 3 */
+    if (n % 2 == 0 || n % 3 == 0) return 0;
+    for (long i = 5; i * i <= n; i += 6)
+        if (n % i == 0 || n % (i + 2) == 0) return 0;
+    return 1;
 }
 
 /* ---------- PESSOA 2 ---------- */
