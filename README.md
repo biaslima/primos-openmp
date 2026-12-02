@@ -25,6 +25,3 @@ bash scripts/benchmark.sh 20000000 3
 
 ## Validação
 Até N = 1.000.000 devem existir **78.498** primos em todas as versões.
-
-## Fluxo de trabalho
-Veja `DIVISAO_TAREFAS.md` (branches, commits e pull requests).
