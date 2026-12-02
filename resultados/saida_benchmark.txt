@@ -1,0 +1,115 @@
+== Benchmark: N=20000000, 5 repeticoes por configuracao (tempo = media) ==
+Compilacao: gcc -O2 -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp
+
+sequencial   primos=1270607 1.234360 s   mediana: 1.232400 s
+             tempos individuais: 1.2355;1.2291;1.2291;1.2457;1.2324
+
+speedup = T_seq / T_par e eficiencia = speedup / threads (com as medias)
+modo         threads   media(s) mediana(s)  speedup eficiencia    primos igual?
+------------ ------- ---------- ---------- -------- ---------- --------- ------
+for-static         1   1.229180   1.229200     1.00       1.00   1270607    sim
+for-static         2   0.788840   0.783800     1.56       0.78   1270607    sim
+for-static         4   0.436780   0.436600     2.83       0.71   1270607    sim
+for-static         8   0.321060   0.323400     3.84       0.48   1270607    sim
+for-dynamic        1   1.237280   1.234400     1.00       1.00   1270607    sim
+for-dynamic        2   0.636340   0.636100     1.94       0.97   1270607    sim
+for-dynamic        4   0.332780   0.331500     3.71       0.93   1270607    sim
+for-dynamic        8   0.280040   0.278900     4.41       0.55   1270607    sim
+tasks              1   1.261600   1.254600     0.98       0.98   1270607    sim
+tasks              2   0.652300   0.638100     1.89       0.94   1270607    sim
+tasks              4   0.336660   0.336400     3.67       0.92   1270607    sim
+tasks              8   0.282120   0.280500     4.38       0.55   1270607    sim
+
+Todas as contagens iguais a versao sequencial (1270607 primos).
+Resultados salvos em resultados/benchmark_N20000000.csv
+
+== Benchmark: N=20000000, 5 repeticoes por configuracao (tempo = media) ==
+Compilacao: gcc -O2 -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp
+
+sequencial   primos=1270607 1.271980 s   mediana: 1.276400 s
+             tempos individuais: 1.2526;1.2649;1.2812;1.2764;1.2848
+
+speedup = T_seq / T_par e eficiencia = speedup / threads (com as medias)
+modo         threads   media(s) mediana(s)  speedup eficiencia    primos igual?
+------------ ------- ---------- ---------- -------- ---------- --------- ------
+for-static        16   0.292380   0.293300     4.35       0.27   1270607    sim
+for-dynamic       16   0.282540   0.282400     4.50       0.28   1270607    sim
+tasks             16   0.439540   0.439200     2.89       0.18   1270607    sim
+
+Todas as contagens iguais a versao sequencial (1270607 primos).
+Resultados salvos em resultados/benchmark_N20000000_16threads.csv
+
+== Benchmark: N=1000000, 10 repeticoes por configuracao (tempo = media) ==
+Compilacao: gcc -O2 -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp
+
+sequencial   primos=78498 0.021750 s   mediana: 0.020550 s
+             tempos individuais: 0.0199;0.0199;0.0199;0.0201;0.0198;0.0210;0.0225;0.0231;0.0254;0.0259
+
+speedup = T_seq / T_par e eficiencia = speedup / threads (com as medias)
+modo         threads   media(s) mediana(s)  speedup eficiencia    primos igual?
+------------ ------- ---------- ---------- -------- ---------- --------- ------
+for-static         1   0.020170   0.020100     1.08       1.08     78498    sim
+for-static         2   0.013410   0.013350     1.62       0.81     78498    sim
+for-static         4   0.006980   0.006800     3.12       0.78     78498    sim
+for-static         8   0.005720   0.005750     3.80       0.47     78498    sim
+for-dynamic        1   0.020670   0.020850     1.05       1.05     78498    sim
+for-dynamic        2   0.010750   0.010700     2.02       1.01     78498    sim
+for-dynamic        4   0.006200   0.006300     3.51       0.88     78498    sim
+for-dynamic        8   0.004600   0.004550     4.73       0.59     78498    sim
+tasks              1   0.020710   0.020700     1.05       1.05     78498    sim
+tasks              2   0.010390   0.010300     2.09       1.04     78498    sim
+tasks              4   0.005630   0.005400     3.86       0.96     78498    sim
+tasks              8   0.006160   0.005500     3.53       0.44     78498    sim
+
+Todas as contagens iguais a versao sequencial (78498 primos).
+Resultados salvos em resultados/benchmark_N1000000.csv
+
+== Benchmark: N=100000, 30 repeticoes por configuracao (tempo = media) ==
+Compilacao: gcc -O2 -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp
+
+sequencial   primos=9592 0.000983 s   mediana: 0.001000 s
+             tempos individuais: 0.0011;0.0010;0.0010;0.0010;0.0010;0.0010;0.0009;0.0009;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0010;0.0009;0.0010;0.0010;0.0009;0.0009;0.0009
+
+speedup = T_seq / T_par e eficiencia = speedup / threads (com as medias)
+modo         threads   media(s) mediana(s)  speedup eficiencia    primos igual?
+------------ ------- ---------- ---------- -------- ---------- --------- ------
+for-static         1   0.001003   0.001000     0.98       0.98      9592    sim
+for-static         2   0.000610   0.000600     1.61       0.81      9592    sim
+for-static         4   0.000427   0.000400     2.30       0.57      9592    sim
+for-static         8   0.000443   0.000400     2.22       0.28      9592    sim
+for-dynamic        1   0.001003   0.001000     0.98       0.98      9592    sim
+for-dynamic        2   0.000557   0.000600     1.76       0.88      9592    sim
+for-dynamic        4   0.000333   0.000300     2.95       0.74      9592    sim
+for-dynamic        8   0.000397   0.000400     2.48       0.31      9592    sim
+tasks              1   0.001003   0.001000     0.98       0.98      9592    sim
+tasks              2   0.000543   0.000500     1.81       0.91      9592    sim
+tasks              4   0.000323   0.000300     3.04       0.76      9592    sim
+tasks              8   0.001223   0.000450     0.80       0.10      9592    sim
+
+Todas as contagens iguais a versao sequencial (9592 primos).
+Resultados salvos em resultados/benchmark_N100000.csv
+
+== Benchmark: N=10000, 30 repeticoes por configuracao (tempo = media) ==
+Compilacao: gcc -O2 -Xpreprocessor -fopenmp -I/opt/homebrew/opt/libomp/include -L/opt/homebrew/opt/libomp/lib -lomp
+
+sequencial   primos=1229 0.000100 s   mediana: 0.000100 s
+             tempos individuais: 0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001;0.0001
+
+speedup = T_seq / T_par e eficiencia = speedup / threads (com as medias)
+modo         threads   media(s) mediana(s)  speedup eficiencia    primos igual?
+------------ ------- ---------- ---------- -------- ---------- --------- ------
+for-static         1   0.000100   0.000100     1.00       1.00      1229    sim
+for-static         2   0.000103   0.000100     0.97       0.48      1229    sim
+for-static         4   0.000100   0.000100     1.00       0.25      1229    sim
+for-static         8   0.000157   0.000200     0.64       0.08      1229    sim
+for-dynamic        1   0.000100   0.000100     1.00       1.00      1229    sim
+for-dynamic        2   0.000100   0.000100     1.00       0.50      1229    sim
+for-dynamic        4   0.000100   0.000100     1.00       0.25      1229    sim
+for-dynamic        8   0.000167   0.000200     0.60       0.07      1229    sim
+tasks              1   0.000100   0.000100     1.00       1.00      1229    sim
+tasks              2   0.000100   0.000100     1.00       0.50      1229    sim
+tasks              4   0.000100   0.000100     1.00       0.25      1229    sim
+tasks              8   0.001343   0.000200     0.07       0.01      1229    sim
+
+Todas as contagens iguais a versao sequencial (1229 primos).
+Resultados salvos em resultados/benchmark_N10000.csv
