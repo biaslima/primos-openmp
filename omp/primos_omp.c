@@ -53,15 +53,39 @@ static long modo_dynamic(long N) {
 /* ---------- PESSOA 3 ---------- */
 static long modo_tasks(long N) {
     long count = 0;
-    /* TODO (P3):
-     *  1) #pragma omp parallel
-     *  2)   #pragma omp single   (so uma thread cria as tasks)
-     *  3)   laco de blocos: ini = 2; ini <= N; ini += CHUNK
-     *  4)   #pragma omp task firstprivate(ini, fim) shared(count)
-     *       - conte os primos do bloco em uma variavel local
-     *       - #pragma omp atomic  para somar o local em count
-     */
-    (void)N;
+    /* parallel cria o time de threads. Dentro dele, single faz com que
+     * apenas UMA thread percorra o intervalo e crie as tasks; as demais
+     * threads do time ficam livres para executar as tasks que vao sendo
+     * criadas (inclusive a propria thread do single, quando sobra tempo). */
+    #pragma omp parallel
+    {
+        #pragma omp single
+        {
+            /* Cada task conta os primos de um bloco [ini, fim] com CHUNK
+             * numeros. ini e fim mudam a cada volta do laco, por isso sao
+             * firstprivate: a task guarda uma copia do valor no momento em
+             * que foi criada, e nao le a variavel depois que ela mudou. */
+            for (long ini = 2; ini <= N; ini += CHUNK) {
+                long fim = ini + CHUNK - 1;
+                if (fim > N) fim = N;
+
+                #pragma omp task firstprivate(ini, fim) shared(count)
+                {
+                    long local = 0;          /* contador privado da task */
+                    for (long n = ini; n <= fim; n++)
+                        if (is_prime(n)) local++;
+
+                    /* count e compartilhado por todas as tasks. atomic
+                     * torna a leitura-soma-escrita indivisivel; como e
+                     * feita uma vez por bloco (e nao a cada primo), o
+                     * custo da sincronizacao e pequeno. */
+                    #pragma omp atomic
+                    count += local;
+                }
+            }
+        } /* barreira implicita do single: so passa quando todas as
+           * tasks criadas acima tiverem terminado. */
+    }
     return count;
 }
 
